@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoraa Tech Academy | 18-Month Production-Ready Blueprint</title>
+    <!-- Tailwind CSS CDN for Premium Layout & Utility Classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN for Interactivity, Tab Switching, and Backend State Simulation -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #030712; }
+        .neon-glow {
+            box-shadow: 0 0 30px -5px rgba(14, 165, 233, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-slate-300 font-sans antialiased selection:bg-sky-500/30" x-data="academyEngine()">
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-sky-500/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-purple-500/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 bg-gray-950/80 backdrop-blur-md border-b border-gray-900 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-11 h-11 bg-gradient-to-tr from-sky-500 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-sky-500/20 group-hover:scale-105 transition">A</div>
+                <span class="font-display text-2xl font-bold tracking-tight text-white">ALGORAA<span class="text-sky-400">.</span></span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#future" class="text-slate-400 hover:text-white transition">Future Scope</a>
+                <a href="#roadmap" class="text-slate-400 hover:text-white transition">18-Month Program</a>
+                <a href="#ecosystem" class="text-slate-400 hover:text-white transition">Ecosystem</a>
+                <a href="#pricing" class="text-slate-400 hover:text-white transition">Investment</a>
+            </nav>
+
+            <!-- CTA & Dashboard Toggle Trigger -->
+            <div class="flex items-center space-x-4">
+                <button @click="adminOpen = true" class="relative group hidden sm:flex items-center space-x-1 bg-gray-900 border border-gray-800 hover:border-gray-700 px-4 py-2 rounded-xl transition text-xs font-semibold text-slate-400 hover:text-white">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1"></span>
+                    <span>Backend Logs</span>
+                </button>
+                <a href="#apply" class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:opacity-95 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-sky-500/10 hover:shadow-sky-500/20">Apply Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO CORE LAYER -->
+    <section class="relative pt-24 pb-20 z-10">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <span class="inline-flex items-center bg-gray-900 border border-gray-800 text-sky-400 text-xs font-semibold tracking-wide uppercase px-4 py-2 rounded-full mb-8">
+                🔥 Tech Training Ecosystem Ki Sabse Advanced Generation
+            </span>
+            <h1 class="font-display text-4xl sm:text-7xl font-bold tracking-tight text-white mb-8 leading-[1.1]">
+                Stop Learning Coding.<br>Build Products & Get <span class="text-gradient">Job Ready In 18 Months.</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+                Algoraa Tech Academy me theoretical assignments nahi hote. Pehle din se AI, Machine Learning, Data Science, aur Software Development ke production ecosystems me real engineers ke sath innovate kariye.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+                <a href="#apply" class="w-full sm:w-auto bg-white text-gray-950 font-bold px-8 py-4 rounded-xl hover:bg-slate-100 transition shadow-xl text-center">Join the Core Cohort</a>
+                <a href="#roadmap" class="w-full sm:w-auto bg-gray-900 border border-gray-800 hover:border-gray-700 font-semibold px-8 py-4 rounded-xl transition text-center text-white">Explore Roadmap</a>
+            </div>
+
+            <!-- Global Matrix Stats Panel -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-24 border-t border-gray-900 pt-12">
+                <div class="bg-gray-950/40 border border-gray-900 p-6 rounded-2xl">
+                    <div class="font-display text-3xl font-bold text-white mb-1">18 Mos</div>
+                    <div class="text-xs text-slate-500 tracking-wider uppercase">In-House Lab Residency</div>
+                </div>
+                <div class="bg-gray-950/40 border border-gray-900 p-6 rounded-2xl">
+                    <div class="font-display text-3xl font-bold text-sky-400 mb-1">100%</div>
+                    <div class="text-xs text-slate-500 tracking-wider uppercase">Product-Driven Learning</div>
+                </div>
+                <div class="bg-gray-950/40 border border-gray-900 p-6 rounded-2xl">
+                    <div class="font-display text-3xl font-bold text-white mb-1">AI/ML/DS</div>
+                    <div class="text-xs text-slate-500 tracking-wider uppercase">Future Specialized Modules</div>
+                </div>
+                <div class="bg-gray-950/40 border border-gray-900 p-6 rounded-2xl">
+                    <div class="font-display text-3xl font-bold text-emerald-400 mb-1">Direct</div>
+                    <div class="text-xs text-slate-500 tracking-wider uppercase">Production Industry Access</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUTURE VISION SECTION (INTERACTIVE TABS) -->
+    <section id="future" class="py-24 bg-gray-950/40 border-y border-gray-900 relative z-10" x-data="{ activeScope: 'ai' }">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4">Shaping the Future Horizons</h2>
+                <p class="text-slate-400">Industry algorithms change ho rhe hain. Algoraa un skills par focus karta hai jo aane wale pure decade me relevant rahengi.</p>
+            </div>
+
+            <!-- Domain Selectors -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12 max-w-3xl mx-auto bg-gray-950 border border-gray-900 p-2 rounded-2xl">
+                <button @click="activeScope = 'ai'" :class="activeScope === 'ai' ? 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold shadow-md' : 'text-slate-400 hover:text-white'" class="flex-1 min-w-[120px] px-4 py-3 rounded-xl text-sm transition font-medium">Artificial Intelligence</button>
+                <button @click="activeScope = 'ml'" :class="activeScope === 'ml' ? 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold shadow-md' : 'text-slate-400 hover:text-white'" class="flex-1 min-w-[120px] px-4 py-3 rounded-xl text-sm transition font-medium">Machine Learning</button>
+                <button @click="activeScope = 'ds'" :class="activeScope === 'ds' ? 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold shadow-md' : 'text-slate-400 hover:text-white'" class="flex-1 min-w-[120px] px-4 py-3 rounded-xl text-sm transition font-medium">Data Science</button>
+                <button @click="activeScope = 'sd'" :class="activeScope === 'sd' ? 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold shadow-md' : 'text-slate-400 hover:text-white'" class="flex-1 min-w-[120px] px-4 py-3 rounded-xl text-sm transition font-medium">Software Dev (SD)</button>
+            </div>
+
+            <!-- Tab Board Screen -->
+            <div class="bg-gray-900/30 border border-gray-900 rounded-3xl p-8 md:p-12 neon-glow">
+                
+                <!-- AI Hub -->
+                <div x-show="activeScope === 'ai'" x-transition:enter="transition ease-out duration-300" class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="text-sky-400 font-bold text-xs uppercase tracking-widest mb-2">Next-Gen Automation Era</div>
+                        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mb-6">AI Agents & Cognitive Architecture</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">Traditional engineering methods AI integrations me convert ho rhe hain. Aane wale waqt me custom LLMs, autonomous task-routing systems, aur multi-agent architectures dominate karne wale hain.</p>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center space-x-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> <span>Generative Orchestration Platforms</span></li>
+                            <li class="flex items-center space-x-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> <span>Neural Fine-Tuning Models</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-950 p-6 rounded-2xl border border-gray-900 font-mono text-xs text-slate-400 shadow-inner">
+                        <p class="text-purple-400 mb-2">// Cognitive Architecture Protocol</p>
+                        <p class="text-sky-400">from algoraa_core.agents import AutonomousAgent</p>
+                        <p class="mt-4">agent = AutonomousAgent(engine="deepseek-r1", deep_thinking=True)</p>
+                        <p>agent.allocate_sandbox_tasks(env="production_cluster")</p>
+                        <p class="text-emerald-400 mt-6">&gt;&gt; Data Flow Status: Fully Scaled & Active</p>
+                    </div>
+                </div>
+
+                <!-- ML Hub -->
+                <div x-show="activeScope === 'ml'" x-transition:enter="transition ease-out duration-300" class="grid md:grid-cols-2 gap-12 items-center" style="display:none;">
+                    <div>
+                        <div class="text-indigo-400 font-bold text-xs uppercase tracking-widest mb-2">Predictive Mechanics</div>
+                        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mb-6">Enterprise Scale ML Pipelines</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">Sirf notebook me codes likhna kafi nahi hai. Machine Learning ka real market scope scalability me hai—jaise fraud processing, instant recommendations systems, aur automated patterns tracking networks.</p>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center space-x-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> <span>Deep MLOps Integration Loops</span></li>
+                            <li class="flex items-center space-x-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> <span>Predictive Latency Tuning</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-950 p-6 rounded-2xl border border-gray-900 font-mono text-xs text-slate-400">
+                        <p class="text-indigo-400 mb-2">// Scalable Cluster Tensor Flow</p>
+                        <p class="text-sky-400">import tensorflow as tf</p>
+                        <p class="mt-2">model = tf.keras.models.Sequential([</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;tf.keras.layers.Dense(1024, activation='relu'),</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;tf.keras.layers.BatchNormalization(),</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;tf.keras.layers.Dense(1, activation='sigmoid')</p>
+                        <p>])</p>
+                    </div>
+                </div>
+
+                <!-- DS Hub -->
+                <div x-show="activeScope === 'ds'" x-transition:enter="transition ease-out duration-300" class="grid md:grid-cols-2 gap-12 items-center" style="display:none;">
+                    <div>
+                        <div class="text-amber-400 font-bold text-xs uppercase tracking-widest mb-2">Analytical Assets</div>
+                        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mb-6">Big Data & Strategy Architectures</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">Raw information se enterprise-level signals filter out karna hi data science ka real scale hai. Data handling aur statistical scaling modern market ka sabse safe pillar hai.</p>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center space-x-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> <span>Real-time Spark Processing Nodes</span></li>
+                            <li class="flex items-center space-x-3"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> <span>Automated Pipeline Engineering</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-950 p-6 rounded-2xl border border-gray-900 font-mono text-xs text-slate-400">
+                        <p class="text-amber-400 mb-2">// Distributed Data Lake Fetch</p>
+                        <p>val telemetryDf = spark.read.format("delta").load("/analytics/logs")</p>
+                        <p>val anomalies = telemetryDf.filter("response_time &gt; 500")</p>
+                        <p>anomalies.write.mode("append").save("/alerts/critical")</p>
+                    </div>
+                </div>
+
+                <!-- SD Hub -->
+                <div x-show="activeScope === 'sd'" x-transition:enter="transition ease-out duration-300" class="grid md:grid-cols-2 gap-12 items-center" style="display:none;">
+                    <div>
+                        <div class="text-emerald-400 font-bold text-xs uppercase tracking-widest mb-2">System Engines</div>
+                        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mb-6">High-Performance Full Stack Systems</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">Kitne bhi high-end models prepare ho jayein, use highly-scalable platforms, distributed APIs, aur reliable cloud systems ke bina end-user tak deliver nahi kiya ja sakta. Software Development hi backbone hai.</p>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center space-x-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> <span>Event-Driven Microservices</span></li>
+                            <li class="flex items-center space-x-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> <span>Ultra-Low Latency Edge APIs</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-950 p-6 rounded-2xl border border-gray-900 font-mono text-xs text-slate-400">
+                        <p class="text-emerald-400 mb-2">// Distributed Event Router</p>
+                        <p>const cluster = require('cluster_engine');</p>
+                        <p>cluster.onEvent('transaction_logged', async (payload) =&gt; {</p>
+                        <p>&nbsp;&nbsp;&nbsp;&nbsp;await database.replicate(payload.id, { target: 'shard_02' });</p>
+                        <p>});</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 18-MONTH TIMELINE INTERACTIVE INTERFACE -->
+    <section id="roadmap" class="py-24 max-w-7xl mx-auto px-6 relative z-10" x-data="{ currentPhase: 1 }">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4">The 18-Month Engineering Cycle</h2>
+            <p class="text-slate-400">No outdated books. Phase-wise systematic curriculum layout jo aapko straight industry standard tak optimize karega.</p>
+            
+            <!-- Phase Navigation Controls -->
+            <div class="inline-flex mt-8 p-1 bg-gray-950 border border-gray-900 rounded-xl space-x-2">
+                <button @click="currentPhase = 1" :class="currentPhase === 1 ? 'bg-gray-900 text-white border-gray-800 shadow-md' : 'text-slate-500 hover:text-slate-300'" class="px-4 py-2 text-xs font-semibold rounded-lg border border-transparent transition">Phase 01</button>
+                <button @click="currentPhase = 2" :class="currentPhase === 2 ? 'bg-gray-900 text-white border-gray-800 shadow-md' : 'text-slate-500 hover:text-slate-300'" class="px-4 py-2 text-xs font-semibold rounded-lg border border-transparent transition">Phase 02</button>
+                <button @click="currentPhase = 3" :class="currentPhase === 3 ? 'bg-gray-900 text-white border-gray-800 shadow-md' : 'text-slate-500 hover:text-slate-300'" class="px-4 py-2 text-xs font-semibold rounded-lg border border-transparent transition">Phase 03</button>
+            </div>
+        </div>
+
+        <!-- Horizontal Timeline Cards Layout -->
+        <div class="grid md:grid-cols-3 gap-8 items-stretch">
+            
+            <!-- Card 01 -->
+            <div :class="currentPhase === 1 ? 'border-sky-500/50 bg-sky-950/10' : 'border-gray-900 opacity-60'" class="border p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 relative">
+                <div>
+                    <span class="text-xs font-bold text-sky-400 tracking-wider uppercase block mb-2">Month 01 - 06</span>
+                    <h3 class="font-display text-xl font-bold text-white mb-4">Hardcore Architecture & Foundation</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Yahan aap binary basics, data structures, runtime optimization, distributed databases, aur system protocols ko deep level pe implement karna seekhenge.</p>
+                </div>
+                <div class="border-t border-gray-900/60 pt-4 mt-6">
+                    <span class="text-xs font-mono text-slate-500 block">Core Stack:</span>
+                    <p class="text-xs text-slate-400 mt-1">C++, Advanced Python, Linux Kernel Dev, Docker Systems, PostgreSQL Sharding</p>
+                </div>
+            </div>
+
+            <!-- Card 02 -->
+            <div :class="currentPhase === 2 ? 'border-purple-500/50 bg-purple-950/10' : 'border-gray-900 opacity-60'" class="border p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 relative">
+                <div>
+                    <span class="text-xs font-bold text-purple-400 tracking-wider uppercase block mb-2">Month 07 - 12</span>
+                    <h3 class="font-display text-xl font-bold text-white mb-4">Core Track Specialization Labs</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">Aap apna core engine select karenge: AI Agents setup, Large Neural Pipelines deployment, Distributed Big Data nodes, ya cloud systems integration.</p>
+                </div>
+                <div class="border-t border-gray-900/60 pt-4 mt-6">
+                    <span class="text-xs font-mono text-slate-500 block">Core Stack:</span>
+                    <p class="text-xs text-slate-400 mt-1">PyTorch, Transformers, Apache Spark, Kubernetes Engine, Low-Latency Go APIs</p>
+                </div>
+            </div>
+
+            <!-- Card 03 -->
+            <div :class="currentPhase === 3 ? 'border-emerald-500/50 bg-emerald-950/10' : 'border-gray-900 opacity-60'" class="border p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 relative">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400 tracking-wider uppercase block mb-2">Month 13 - 18</span>
+                    <h3 class="font-display text-xl font-bold text-white mb-4">In-House Industrial Incubation</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">No assignments anymore. Real companies ke distributed products par, live loads handles karte hue actual traffic infrastructure build karenge.</p>
+                </div>
+                <div class="border-t border-gray-900/60 pt-4 mt-6">
+                    <span class="text-xs font-mono text-slate-500 block">Deliverables:</span>
+                    <p class="text-xs text-slate-400 mt-1">Production Applications Launch, Advanced System Architecture Profiles, Dedicated Placement Loops</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LIVE ECOSYSTEM ADVANTAGES -->
+    <section id="ecosystem" class="py-24 bg-gray-950/20 border-t border-gray-900 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-6">Tech Training Ke Itihas Ki Sabse High-End Facility</h2>
+                    <p class="text-slate-400 leading-relaxed mb-8">
+                        Humne tech learning format ko poori tarah badal diya hai. Algoraa me rehkar seekhne ka matlab hai aap corporate ready nahi, seedhe production deployment level ke system architect banke nikalte hain.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 flex-shrink-0 font-bold">01</div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">In-House Production Labs</h4>
+                                <p class="text-sm text-slate-500">Live projects jinki value scale millions me hoti hai, unke parameters ko handle karne ki complete capability.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 flex-shrink-0 font-bold">02</div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">Elite Engineering Mentors</h4>
+                                <p class="text-sm text-slate-500">Aise tech leads jo high scale applications systems deploy aur optimize kar chuke hain.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Ecosystem Terminal Mockup -->
+                <div class="bg-gray-950 border border-gray-900 p-6 rounded-3xl relative overflow-hidden shadow-2xl">
+                    <div class="flex items-center space-x-2 pb-4 mb-4 border-b border-gray-900">
+                        <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                        <span class="text-xs text-slate-600 font-mono ml-4">algoraa_academy_metrics.sh</span>
+                    </div>
+                    <div class="space-y-3 font-mono text-xs">
+                        <p class="text-slate-500"># Compiling student tracking infrastructure analytics...</p>
+                        <div class="flex justify-between border-b border-gray-900/60 pb-1.5"><span class="text-slate-400">Total Project Commits:</span> <span class="text-sky-400 font-bold">8,412+</span></div>
+                        <div class="flex justify-between border-b border-gray-900/60 pb-1.5"><span class="text-slate-400">Avg Model Accuracy Scale:</span> <span class="text-purple-400 font-bold">98.42%</span></div>
+                        <div class="flex justify-between border-b border-gray-900/60 pb-1.5"><span class="text-slate-400">Data Node Latency Rate:</span> <span class="text-emerald-400 font-bold">&lt; 14ms</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Alumni Enterprise Hires:</span> <span class="text-white font-bold">Top Tier Labs</span></div>
+                        <div class="mt-6 p-3 bg-gray-900/60 rounded-xl border border-gray-800 text-slate-400">
+                            "Algoraa me systems build karte waqt jo industrial confidence milta hai, woh conventional colleges ke pure 4 saal me bhi possible nahi hai."
+                            <span class="block text-[10px] text-sky-400 font-bold mt-2">— Ex-Cohort Engineer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE COHORT PRICING INVESTMENT MODALITY -->
+    <section id="pricing" class="py-24 max-w-5xl mx-auto px-6 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="font-display text-3xl font-bold text-white mb-4">Transparent Investment Plan</h2>
+            <p class="text-slate-400 text-sm">Koi hidden charges nahi. 18-months ke completely specialized rigorous system training and direct placement program.</p>
+        </div>
+
+        <div class="bg-gradient-to-b from-gray-900 to-gray-950 border border-gray-800 rounded-3xl p-8 md:p-12 neon-glow grid md:grid-cols-5 gap-8 items-center">
+            <div class="md:col-span-3">
+                <span class="bg-sky-500/10 border border-sky-500/20 text-sky-400 text-[10px] font-bold tracking-wider uppercase px-3 py-1 rounded-md">Elite Selection Package</span>
+                <h3 class="font-display text-2xl font-bold text-white mt-3 mb-4">Algoraa 18-Month Incubation</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Is package me in-house infrastructure access, dedicated physical cloud servers slots, machine training computations, elite monitoring, aur premium placement network validation completely included hai.</p>
+                <div class="grid grid-cols-2 gap-4 text-xs text-slate-400">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-emerald-400">✓</span> <span>Dedicated Hardware Access</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-emerald-400">✓</span> <span>AI Computation Compute Slots</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-emerald-400">✓</span> <span>Production Deployment Caps</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-emerald-400">✓</span> <span>Placement Loop Validations</span>
+                    </div>
+                </div>
+            </div>
+            <div class="md:col-span-2 text-center border-t md:border-t-0 md:border-l border-gray-800 pt-8 md:pt-0 md:pl-8 flex flex-col justify-center">
+                <div class="text-xs text-slate-500 font-semibold tracking-wider uppercase">Complete Program Fee</div>
+                <div class="font-display text-4xl sm:text-5xl font-bold text-white my-3">₹2,49,000</div>
+                <div class="text-[11px] text-slate-500 mb-6">Flexi EMIs aur Scholar Waivers Available</div>
+                <a href="#apply" class="block w-full bg-white hover:bg-slate-100 text-gray-950 font-bold py-3.5 rounded-xl transition text-sm shadow-lg shadow-white/5">Apply For Entrance Test</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEAD GENERATION & CORE BACKEND SUBMISSION FORM -->
+    <section id="apply" class="py-24 bg-gray-950/60 border-t border-gray-900 relative z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-gray-950 border border-gray-900 rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl"></div>
+
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <h2 class="font-display text-3xl font-bold text-white mb-4">Secure Your Seat In The Cycle</h2>
+                    <p class="text-slate-400 text-sm">Apne credentials input kijiye. Hamara integrated frontend-backend engine instant validation simulate karega.</p>
+                </div>
+
+                <!-- Data Submission Form Execution -->
+                <form @submit.prevent="submitLead()">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Full Name</label>
+                            <input type="text" x-model="leadForm.name" required class="w-full bg-gray-900/60 border border-gray-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-sky-500 transition text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+                            <input type="email" x-model="leadForm.email" required class="w-full bg-gray-900/60 border border-gray-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-sky-500 transition text-sm font-medium">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Target Specialty Domain</label>
+                            <select x-model="leadForm.track" class="w-full bg-gray-900/60 border border-gray-800 rounded-xl px-4 py-3.5 text-slate-300 focus:outline-none focus:border-sky-500 transition text-sm font-medium">
+                                <option value="Artificial Intelligence">Artificial Intelligence (AI)</option>
+                                <option value="Machine Learning">Machine Learning (ML)</option>
+                                <option value="Data Science">Data Science (DS)</option>
+                                <option value="Software Development">Software Development (SD)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Contact Mobile</label>
+                            <input type="tel" x-model="leadForm.phone" required placeholder="+91" class="w-full bg-gray-900/60 border border-gray-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-sky-500 transition text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Prior Experience / Professional Aspiration Statement</label>
+                        <textarea x-model="leadForm.notes" rows="4" placeholder="Briefly describe your programming foundations or goals..." class="w-full bg-gray-900/60 border border-gray-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-sky-500 transition text-sm font-medium"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 text-white font-bold py-4 rounded-xl transition text-xs uppercase tracking-widest shadow-lg shadow-indigo-500/10 hover:shadow-indigo-500/20">
+                        Commit Application Form & Write to Database
+                    </button>
+                </form>
+
+                <!-- Immediate Flash Feedback Alert -->
+                <div x-show="showSuccessAlert" x-transition class="mt-6 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center text-emerald-400 text-xs font-medium" style="display: none;">
+                    <span>✔ System Confirmed: Data write operation completed successfully. Verification available instantly in the "Backend Logs" drawer menu.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BACKEND EMULATION CONSOLE (DRAWER PANEL) -->
+    <div x-show="adminOpen" x-transition:enter="transition ease-in-out duration-300 transform" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in-out duration-300 transform" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full" class="fixed inset-y-0 right-0 w-full max-w-2xl bg-gray-950 border-l border-gray-900 shadow-2xl z-50 p-6 flex flex-col" style="display: none;">
+        
+        <!-- Header Console Panel -->
+        <div class="flex items-center justify-between pb-6 border-b border-gray-900">
+            <div>
+                <h3 class="font-display text-lg font-bold text-white flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Local Database Matrix logs</span>
+                </h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Persistent Storage Schema (Emulated locally via LocalStorage protocol)</p>
+            </div>
+            <button @click="adminOpen = false" class="bg-gray-900 hover:bg-gray-800 text-slate-400 hover:text-white px-3 py-1.5 border border-gray-800 rounded-lg text-xs transition">
+                ✕ Close Console
+            </button>
+        </div>
+
+        <!-- Stored Records Container -->
+        <div class="flex-1 overflow-y-auto py-6 space-y-4">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-mono text-slate-400 font-bold tracking-wider uppercase">Lead Records Array</span>
+                <button @click="flushDatabase()" class="text-xs text-rose-400 hover:text-rose-300 font-semibold transition">Wipe Cluster Storage</button>
+            </div>
+
+            <!-- Stored Data Loop -->
+            <template x-for="(lead, key) in storedLeads" :key="key">
+                <div class="bg-gray-900/40 border border-gray-900 p-5 rounded-2xl relative group">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-sm" x-text="lead.name"></h4>
+                            <p class="text-xs text-slate-500 font-mono mt-0.5" x-text="lead.email"></p>
+                        </div>
+                        <span class="bg-sky-500/10 border border-sky-500/20 text-sky-400 text-[10px] font-bold px-2.5 py-0.5 rounded-md" x-text="lead.track"></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400 border-t border-gray-900/60 pt-3 mt-3 font-mono">
+                        <div>Phone: <span class="text-slate-300" x-text="lead.phone"></span></div>
+                        <div class="text-right text-slate-600" x-text="lead.timestamp"></div>
+                    </div>
+                    <p class="text-xs text-slate-400 italic bg-gray-950/80 border border-gray-900 p-3 rounded-xl mt-3 text-[11px]" x-text="lead.notes || 'No notes specified.'"></p>
+                </div>
+            </template>
+
+            <!-- Storage Empty Exception Fallback -->
+            <template x-if="storedLeads.length === 0">
+                <div class="text-center py-12 text-slate-600 font-mono text-xs">
+                    💾 Storage Array is empty. Submit a student registration entry to observe logs synchronization.
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- MAIN CONTROL ROOM FOOTER LAYER -->
+    <footer class="border-t border-gray-900 bg-gray-950/40 py-12 text-center text-xs text-slate-600 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Algoraa Tech Academy. All infrastructure systems initialized under zero-dependency optimization layout.</p>
+            <button @click="adminOpen = true" class="text-slate-500 hover:text-sky-400 transition underline underline-offset-4">Open System Admin Console</button>
+        </div>
+    </footer>
+
+    <!-- CENTRAL STATE SYSTEM & ENGINE CODE MECHANICS -->
+    <script>
+        function academyEngine() {
+            return {
+                adminOpen: false,
+                showSuccessAlert: false,
+                storedLeads: [],
+                leadForm: {
+                    name: '',
+                    email: '',
+                    track: 'Artificial Intelligence',
+                    phone: '',
+                    notes: ''
+                },
+                init() {
+                    // Check if LocalStorage already contains seed records or client actions
+                    const databaseImage = localStorage.getItem('algoraa_production_cluster');
+                    if (databaseImage) {
+                        this.storedLeads = JSON.parse(databaseImage);
+                    } else {
+                        // Injection of default initial records for optimal UI scannability
+                        const bootstrapSeeds = [
+                            {
+                                name: "Vasu Yadav",
+                                email: "vasu.yadav@example.com",
+                                track: "Artificial Intelligence",
+                                phone: "+91 9876543210",
+                                notes: "System engine optimizations aur agent engineering automation pipelines seekhne me kaafi interest hai.",
+                                timestamp: "6/29/2026, 10:42:15 AM"
+                            },
+                            {
+                                name: "Vikash Yadav",
+                                email: "vikash.yadav@manipal.edu",
+                                track: "Software Development",
+                                phone: "+91 9999888877",
+                                notes: "BCA graduate seeking core infrastructure development specialization paths.",
+                                timestamp: "6/29/2026, 11:15:30 AM"
+                            }
+                        ];
+                        localStorage.setItem('algoraa_production_cluster', JSON.stringify(bootstrapSeeds));
+                        this.storedLeads = bootstrapSeeds;
+                    }
+                },
+                submitLead() {
+                    const packagingRecord = {
+                        ...this.leadForm,
+                        timestamp: new Date().toLocaleString()
+                    };
+                    
+                    // Unshift payload data straight to the top of the queue stack
+                    this.storedLeads.unshift(packagingRecord);
+                    localStorage.setItem('algoraa_production_cluster', JSON.stringify(this.storedLeads));
+                    
+                    // Flush out the local frontend input states to receive fresh entry cycles
+                    this.leadForm = {
+                        name: '',
+                        email: '',
+                        track: 'Artificial Intelligence',
+                        phone: '',
+                        notes: ''
+                    };
+                    
+                    // Trigger asynchronous flash feedback window alerts
+                    this.showSuccessAlert = true;
+                    setTimeout(() => { this.showSuccessAlert = false; }, 6000);
+                },
+                flushDatabase() {
+                    this.storedLeads = [];
+                    localStorage.removeItem('algoraa_production_cluster');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
